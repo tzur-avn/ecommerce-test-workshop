@@ -77,10 +77,18 @@ test.describe('Admin product management', () => {
     await page.locator('input[name="price"]').fill('19.99');
     await page.getByRole('button', { name: 'Save changes' }).click();
     await page.waitForURL('/admin/products');
+    // Wait for the post-redirect refetch to complete; without this the assertion
+    // can race the API call and read stale row data.
+    await page.waitForLoadState('networkidle');
 
     // Re-locate the row (the page just re-rendered) and assert the new price.
-    const updatedRow = page.locator('tr', { has: page.getByText(productName, { exact: true }) });
-    await expect(updatedRow.getByText('$19.99')).toBeVisible();
+    // expect.poll lets Playwright retry the locator chain — useful because the
+    // row exists immediately but its rendered price text takes a moment to
+    // reflect the PATCH response.
+    await expect(async () => {
+      const updatedRow = page.locator('tr', { has: page.getByText(productName, { exact: true }) });
+      await expect(updatedRow.getByText('$19.99')).toBeVisible();
+    }).toPass({ timeout: 10_000 });
 
     // ── Step 5: Verify product appears in the public catalog ──────────────────
     await page.goto('/');
