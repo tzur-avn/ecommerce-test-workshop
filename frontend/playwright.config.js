@@ -52,7 +52,9 @@ export default defineConfig({
       // Visual regression specs are opt-in via the `visual` project — they have
       // OS-specific pixel snapshots and would fail CI on Ubuntu while baselines
       // were captured on Windows. Run them with `npm run test:visual`.
-      testIgnore: [/visual\.spec\.js/],
+      // Mobile-layout specs only make sense at narrow viewports — they run on
+      // the `mobile-chrome` project.
+      testIgnore: [/visual\.spec\.js/, /mobile-layout\.spec\.js/],
     },
     {
       name: 'visual',
