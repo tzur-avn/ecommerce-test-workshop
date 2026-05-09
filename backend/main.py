@@ -1,3 +1,5 @@
+import os
+
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
@@ -7,10 +9,12 @@ from app.routers import auth, cart, orders, products
 
 app = FastAPI(title="E-Commerce API", version="0.1.0")
 
-# CORS — allow the React dev server
+_default_origins = "http://localhost:5173"
+_allowed_origins = os.getenv("ALLOWED_ORIGINS", _default_origins).split(",")
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:5173"],
+    allow_origins=_allowed_origins,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -19,9 +23,12 @@ app.add_middleware(
 
 @app.on_event("startup")
 def on_startup():
-    """Create all tables on startup (dev only — use Alembic migrations in production)."""
+    """Create all tables on startup and seed demo data in production."""
     Base.metadata.create_all(bind=engine)
     apply_lightweight_migrations()
+    if os.getenv("APP_ENV") == "production":
+        import seed
+        seed.seed()
 
 
 app.include_router(auth.router, prefix="/api/v1")
