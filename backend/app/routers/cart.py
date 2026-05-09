@@ -66,7 +66,11 @@ def add_item(
     return CartResponse(id=cart.id, items=cart.items, total=_cart_total(cart))
 
 
-@router.patch("/items/{item_id}", response_model=CartResponse)
+@router.patch(
+    "/items/{item_id}",
+    response_model=CartResponse,
+    responses={404: {"description": "Cart item not found"}},
+)
 def update_item(
     item_id: int,
     body: UpdateItemRequest,
@@ -86,7 +90,11 @@ def update_item(
     return CartResponse(id=cart.id, items=cart.items, total=_cart_total(cart))
 
 
-@router.delete("/items/{item_id}", response_model=CartResponse)
+@router.delete(
+    "/items/{item_id}",
+    response_model=CartResponse,
+    responses={404: {"description": "Cart item not found"}},
+)
 def remove_item(
     item_id: int,
     db: Session = Depends(get_db),

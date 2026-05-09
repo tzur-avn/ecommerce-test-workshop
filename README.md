@@ -57,9 +57,13 @@ The admin gets an extra **Admin** link in the navbar that opens product manageme
 ## Running the test suites
 
 ```bash
+# Frontend unit tests (Vitest + React Testing Library) — isolated component logic
+cd frontend
+npm run test:unit              # 23 tests, ~2s
+npm run test:unit:watch        # auto-rerun on change
+
 # E2E + mobile (Pixel 5) — drives a real browser through every user flow.
 # Auto-starts the backend + frontend if they aren't already running.
-cd frontend
 npm run test:e2e               # headless: chromium + mobile-chrome projects
 npm run test:e2e -- --headed   # watch the browser drive the app
 npm run test:e2e:ui            # interactive timeline UI
@@ -72,14 +76,21 @@ npm run test:visual:update     # accept current rendering as new baseline
 cd backend
 pytest                         # 43 tests, ~15s, 93% line coverage
 
+# OpenAPI contract testing (schemathesis) — fuzz-tests the live schema
+python contract_test.py        # admin login + property-based tests on every endpoint
+
+# Mutation testing (mutmut) — proves the tests catch real bugs, not just lines
+# See docs/MUTATION_TESTING.md for the full workflow
+python -m mutmut run --paths-to-mutate=app/core/security.py
+python -m mutmut results
+
 # Load tests — capacity / latency under simulated user load.
 cd loadtest
 pip install -r requirements.txt
 locust -f locustfile.py --host=http://localhost:8000
-# Then open http://localhost:8089 to configure users + watch live charts
 ```
 
-The pytest and Playwright suites also run automatically on every push via [GitHub Actions](.github/workflows/test.yml). Visual regression and load tests are opt-in only (OS-specific snapshots / capacity testing isn't suited for short CI runs).
+CI runs on every push via [GitHub Actions](.github/workflows/test.yml): four parallel jobs — pytest (with coverage), Vitest, schemathesis, Playwright. Visual regression, mutation testing, and load tests are opt-in (OS-specific snapshots / slow inner loops / capacity work).
 
 ---
 
@@ -87,11 +98,14 @@ The pytest and Playwright suites also run automatically on every push via [GitHu
 
 | Layer | Tool | Tests | Notes |
 |---|---|---|---|
+| **Frontend units** | Vitest + RTL | 23 | CartContext math, Navbar conditional rendering, RequireAdmin guard |
 | **API contracts** | pytest + httpx | 43 | Per-test in-memory SQLite via dependency override; 93% line coverage |
+| **OpenAPI contract** | schemathesis | property-based | Property tests against the live OpenAPI schema; catches schema drift |
 | **E2E (desktop)** | Playwright + Chromium | 20 | Full user flows: register, login, cart, checkout, orders, admin CRUD, negative paths |
 | **E2E (mobile)** | Playwright + Pixel 5 | 18 | Same user flows at 392px viewport + dedicated layout assertions |
 | **Accessibility** | axe-core via Playwright | 5 | WCAG 2.1 A & AA scan on Home, Login, Register, Product Detail, Cart |
-| **Visual regression** | Playwright snapshots | 8 | Pixel-comparing baselines for Home, Login, Register, Product Detail (in/out of stock), Cart, Checkout (opt-in) |
+| **Visual regression** | Playwright snapshots | 8 | Pixel-comparing baselines (opt-in; OS-specific) |
+| **Mutation** | mutmut | per-module | Bug-injection on `app/`; surviving mutants reveal weak tests (opt-in; slow) |
 | **Load** | Locust | — | Realistic shopper journey at 10–500 concurrent users (opt-in) |
 
 ### Coverage highlights

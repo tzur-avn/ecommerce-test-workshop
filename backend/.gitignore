@@ -9,3 +9,6 @@ ecommerce.db-journal
 coverage.xml
 .coverage
 htmlcov/
+
+# mutmut cache
+.mutmut-cache

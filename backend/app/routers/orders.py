@@ -81,7 +81,11 @@ def list_orders(
     return OrderListResponse(items=orders, total=len(orders))
 
 
-@router.get("/{order_id}", response_model=OrderResponse)
+@router.get(
+    "/{order_id}",
+    response_model=OrderResponse,
+    responses={404: {"description": "Order not found or not owned by the current user"}},
+)
 def get_order(
     order_id: int,
     db: Session = Depends(get_db),

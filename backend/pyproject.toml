@@ -23,3 +23,5 @@ exclude_lines = [
     "raise NotImplementedError",
     "if __name__ == .__main__.:",
 ]
+
+# Mutation testing config lives in setup.cfg — mutmut 2.x doesn't read pyproject.toml.

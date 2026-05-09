@@ -82,7 +82,11 @@ def create_product(
     return product
 
 
-@router.patch("/{product_id}", response_model=ProductAdminDetail)
+@router.patch(
+    "/{product_id}",
+    response_model=ProductAdminDetail,
+    responses={404: {"description": "Product not found"}},
+)
 def update_product(
     product_id: int,
     body: ProductUpdate,
@@ -102,7 +106,11 @@ def update_product(
     return product
 
 
-@router.delete("/{product_id}", response_model=ProductAdminDetail)
+@router.delete(
+    "/{product_id}",
+    response_model=ProductAdminDetail,
+    responses={404: {"description": "Product not found"}},
+)
 def soft_delete_product(
     product_id: int,
     db: Session = Depends(get_db),
@@ -119,9 +127,19 @@ def soft_delete_product(
     return product
 
 
-@router.get("/{product_id}", response_model=ProductDetail)
+@router.get(
+    "/{product_id}",
+    response_model=ProductDetail,
+    responses={404: {"description": "Product not found or has been soft-deleted"}},
+)
 def get_product(product_id: int, db: Session = Depends(get_db)):
     product = db.get(Product, product_id)
     if not product or not product.is_active:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")
     return product
+
+
+# Also document 404 for the admin-only PATCH and DELETE — same pattern.
+# We do this by patching the existing decorators above. (FastAPI doesn't let
+# us set responses dict on a route that already exists, so the source above
+# is updated directly.)
