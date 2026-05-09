@@ -10,10 +10,12 @@
         "http://localhost:4173/product/1"
       ],
       "numberOfRuns": 3,
+      "startServerReadyPattern": "Local|localhost|ready|listening",
       "settings": {
         "// note": "Static frontend has no real backend in LHCI runs — /product/1 will 404 the API call but the page chrome still renders. We don't audit pages that need live data (cart, orders).",
         "preset": "desktop",
-        "onlyCategories": ["performance", "accessibility", "best-practices"]
+        "onlyCategories": ["performance", "accessibility", "best-practices"],
+        "chromeFlags": "--no-sandbox --disable-dev-shm-usage"
       }
     },
     "assert": {
