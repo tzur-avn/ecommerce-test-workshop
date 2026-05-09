@@ -1,0 +1,35 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(where mysql *)",
+      "Bash(docker --version)",
+      "Bash(docker info *)",
+      "Bash(winget --version)",
+      "Bash(\"venv/Scripts/python.exe\" -m uvicorn main:app --port 8000)",
+      "Bash(curl -s http://localhost:8000/health)",
+      "Bash(grep -E \"\\\\.py$|\\\\.json$|seed|init\")",
+      "Bash(venv/Scripts/python.exe seed.py)",
+      "Bash(netstat -ano)",
+      "Bash(findstr :8000)",
+      "Bash(taskkill /PID 21212 /F)",
+      "PowerShell(Stop-Process -Id 21212 -Force)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8000/health\" -UseBasicParsing)",
+      "PowerShell(Invoke-WebRequest -Uri \"http://localhost:8000/api/v1/auth/register\" -Method POST -ContentType \"application/json\" -Body '{\"email\":\"test@test.com\",\"password\":\"testpass123\",\"full_name\":\"Test User\"}' -UseBasicParsing)",
+      "PowerShell(try { Invoke-WebRequest -Uri \"http://localhost:8000/api/v1/auth/register\" -Method POST -ContentType \"application/json\" -Body '{\"email\":\"test@test.com\",\"password\":\"testpass123\",\"full_name\":\"Test User\"}' -UseBasicParsing } catch { $_.Exception.Response.GetResponseStream\\(\\) | ForEach-Object { $reader = New-Object System.IO.StreamReader\\($_\\); $reader.ReadToEnd\\(\\) } })",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -ErrorAction SilentlyContinue | Select-Object -ExpandProperty OwningProcess | ForEach-Object { Stop-Process -Id $_ -Force }; Start-Sleep -Seconds 1; cd \"d:\\\\Project\\\\ecommrance_for_qa\\\\backend\"; venv/Scripts/pip.exe install \"bcrypt==4.0.1\" 2>&1 | Select-String -Pattern \"Successfully|already|ERROR\")",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:8000/api/v1/auth/register\" -Method POST -ContentType \"application/json\" -Body '{\"email\":\"tzuravn@gmail.com\",\"password\":\"testpass123\",\"full_name\":\"Tzur Avner\"}')",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:8000/api/v1/auth/register\" -Method POST -ContentType \"application/json\" -Body '{\"email\":\"qa_test2@example.com\",\"password\":\"testpass123\",\"full_name\":\"QA Test\"}')",
+      "PowerShell(Get-NetTCPConnection -LocalPort 8000 -ErrorAction SilentlyContinue)",
+      "PowerShell(cd \"d:\\\\Project\\\\ecommrance_for_qa\\\\backend\"; venv/Scripts/uvicorn.exe main:app --reload > \"$env:TEMP\\\\uvicorn.log\" 2>&1)",
+      "PowerShell(Invoke-RestMethod -Uri \"http://localhost:8000/health\" -UseBasicParsing)",
+      "PowerShell(cd \"d:\\\\Project\\\\ecommrance_for_qa\\\\backend\"; venv/Scripts/python.exe -m uvicorn main:app --reload 2>&1 | Tee-Object -FilePath \"$env:TEMP\\\\uv.log\")",
+      "PowerShell(Start-Sleep -Seconds 5; Get-Content \"$env:TEMP\\\\uv.log\" -ErrorAction SilentlyContinue; Get-Content \"C:\\\\Users\\\\Tzur\\\\AppData\\\\Local\\\\Temp\\\\claude\\\\d--Project-ecommrance-for-qa\\\\0e963012-bc14-492d-a361-730dc53accde\\\\tasks\\\\b5z10o02u.output\")",
+      "PowerShell(cd \"d:\\\\Project\\\\ecommrance_for_qa\\\\backend\"; $job = Start-Job -ScriptBlock { cd \"d:\\\\Project\\\\ecommrance_for_qa\\\\backend\"; & \"venv\\\\Scripts\\\\python.exe\" -m uvicorn main:app 2>&1 }; Start-Sleep -Seconds 4; Invoke-RestMethod -Uri \"http://localhost:8000/api/v1/auth/register\" -Method POST -ContentType \"application/json\" -Body '{\"email\":\"livetest@example.com\",\"password\":\"testpass123\",\"full_name\":\"Live Test\"}' -ErrorAction SilentlyContinue; Start-Sleep -Seconds 1; Receive-Job $job; Stop-Job $job; Remove-Job $job)",
+      "PowerShell(netstat -ano)",
+      "PowerShell(@\\(13128, 20724, 21800, 21212\\) | ForEach-Object { Stop-Process -Id $_ -Force -ErrorAction SilentlyContinue }; Start-Sleep -Seconds 2; netstat -ano | findstr \":8000\")",
+      "Bash(npm install *)",
+      "Bash(npx playwright *)",
+      "Bash(xargs wc *)"
+    ]
+  }
+}
