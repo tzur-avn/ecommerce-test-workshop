@@ -95,7 +95,11 @@ jobs:
 
       - name: Install
         working-directory: frontend
-        run: npm ci
+        # `npm install` instead of `npm ci` — the lockfile is generated on
+        # Windows (developer machine) and `npm ci` on Linux rejects platform-
+        # specific optional deps that aren't in the file. `npm install` resolves
+        # cross-platform; we accept the small reproducibility tradeoff.
+        run: npm install
 
       - name: Run Vitest
         working-directory: frontend
@@ -131,7 +135,11 @@ jobs:
 
       - name: Install frontend deps
         working-directory: frontend
-        run: npm ci
+        # `npm install` instead of `npm ci` — the lockfile is generated on
+        # Windows (developer machine) and `npm ci` on Linux rejects platform-
+        # specific optional deps that aren't in the file. `npm install` resolves
+        # cross-platform; we accept the small reproducibility tradeoff.
+        run: npm install
 
       - name: Install Playwright browsers
         working-directory: frontend
