@@ -36,8 +36,9 @@ export default function Register() {
         {error && <p style={styles.error}>{error}</p>}
 
         <div style={styles.field}>
-          <label style={styles.label}>Full Name</label>
+          <label htmlFor="register-full-name" style={styles.label}>Full Name</label>
           <input
+            id="register-full-name"
             name="full_name"
             type="text"
             autoComplete="name"
@@ -49,8 +50,9 @@ export default function Register() {
         </div>
 
         <div style={styles.field}>
-          <label style={styles.label}>Email</label>
+          <label htmlFor="register-email" style={styles.label}>Email</label>
           <input
+            id="register-email"
             name="email"
             type="email"
             autoComplete="email"
@@ -62,8 +64,9 @@ export default function Register() {
         </div>
 
         <div style={styles.field}>
-          <label style={styles.label}>Password</label>
+          <label htmlFor="register-password" style={styles.label}>Password</label>
           <input
+            id="register-password"
             name="password"
             type="password"
             autoComplete="new-password"

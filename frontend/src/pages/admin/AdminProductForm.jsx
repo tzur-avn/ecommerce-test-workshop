@@ -120,11 +120,14 @@ export default function AdminProductForm() {
 }
 
 function Field({ label, name, value, onChange, multiline, style: extraStyle, ...inputProps }) {
+  // Programmatic label-input association via htmlFor/id (axe a11y requirement).
+  const id = `product-${name}`;
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "6px", ...extraStyle }}>
-      <label style={styles.label}>{label}</label>
+      <label htmlFor={id} style={styles.label}>{label}</label>
       {multiline ? (
         <textarea
+          id={id}
           name={name}
           value={value}
           onChange={onChange}
@@ -134,6 +137,7 @@ function Field({ label, name, value, onChange, multiline, style: extraStyle, ...
         />
       ) : (
         <input
+          id={id}
           name={name}
           value={value}
           onChange={onChange}

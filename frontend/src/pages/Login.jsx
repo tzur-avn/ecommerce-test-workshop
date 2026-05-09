@@ -36,8 +36,9 @@ export default function Login() {
         {error && <p style={styles.error}>{error}</p>}
 
         <div style={styles.field}>
-          <label style={styles.label}>Email</label>
+          <label htmlFor="login-email" style={styles.label}>Email</label>
           <input
+            id="login-email"
             name="email"
             type="email"
             autoComplete="email"
@@ -49,8 +50,9 @@ export default function Login() {
         </div>
 
         <div style={styles.field}>
-          <label style={styles.label}>Password</label>
+          <label htmlFor="login-password" style={styles.label}>Password</label>
           <input
+            id="login-password"
             name="password"
             type="password"
             autoComplete="current-password"

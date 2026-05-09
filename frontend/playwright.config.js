@@ -15,6 +15,28 @@ export default defineConfig({
     trace: 'on-first-retry',
     screenshot: 'only-on-failure',
   },
+  // Auto-start backend + frontend if they aren't already running. In CI the
+  // servers are spawned fresh; locally we reuse whatever's already on the port.
+  // CI has Python deps installed globally; local dev uses the venv binary.
+  webServer: [
+    {
+      command: process.env.CI
+        ? 'python -m uvicorn main:app --port 8000'
+        : process.platform === 'win32'
+          ? 'venv\\Scripts\\python.exe -m uvicorn main:app --port 8000'
+          : './venv/bin/python -m uvicorn main:app --port 8000',
+      cwd: '../backend',
+      url: 'http://localhost:8000/health',
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+    {
+      command: 'npm run dev',
+      url: 'http://localhost:5173',
+      reuseExistingServer: !process.env.CI,
+      timeout: 60_000,
+    },
+  ],
   projects: [
     {
       name: 'setup',

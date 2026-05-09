@@ -103,7 +103,9 @@ const styles = {
     border: "none",
     cursor: "pointer",
     fontSize: "15px",
-    color: "#0071e3",
+    // Darker than brand #0071e3 — on the grey page background that lighter blue
+    // doesn't quite hit WCAG AA contrast (4.5:1).
+    color: "#005ec4",
     marginBottom: "28px",
     padding: 0,
     fontWeight: 400,
@@ -125,10 +127,10 @@ const styles = {
   img: { width: "100%", height: "100%", objectFit: "contain" },
   imgPlaceholder: { display: "flex", alignItems: "center", justifyContent: "center" },
   infoCol: { flex: 1, display: "flex", flexDirection: "column", gap: "12px", minWidth: "260px" },
-  category: { margin: 0, fontSize: "13px", color: "#0071e3", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600 },
+  category: { margin: 0, fontSize: "13px", color: "#005ec4", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600 },
   name: { margin: 0, fontSize: "32px", fontWeight: 700, letterSpacing: "-0.3px", lineHeight: 1.1 },
   price: { margin: 0, fontSize: "21px", color: "#1d1d1f", fontWeight: 400 },
-  inStock: { margin: 0, fontSize: "14px", color: "#1a8a3c" },
+  inStock: { margin: 0, fontSize: "14px", color: "#0d6c2c" },
   outOfStock: { margin: 0, fontSize: "14px", color: "#ff3b30" },
   description: { margin: "8px 0 0", lineHeight: 1.6, color: "#6e6e73", fontSize: "15px" },
   addBtn: {

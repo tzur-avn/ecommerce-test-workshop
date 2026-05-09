@@ -59,7 +59,7 @@ export default function Home() {
           onChange={handleSearch}
           style={styles.searchInput}
         />
-        <select value={category} onChange={handleCategory} style={styles.select}>
+        <select value={category} onChange={handleCategory} style={styles.select} aria-label="Filter by category">
           <option value="">All categories</option>
           {categories.map((c) => (
             <option key={c} value={c}>{c}</option>
@@ -198,8 +198,8 @@ const styles = {
   category: { fontSize: "11px", color: "#0071e3", textTransform: "uppercase", letterSpacing: "0.06em", fontWeight: 600 },
   name: { fontWeight: 500, margin: 0, fontSize: "17px", color: "#1d1d1f" },
   price: { margin: 0, fontSize: "17px", color: "#1d1d1f" },
-  inStock: { margin: 0, fontSize: "12px", color: "#1a8a3c" },
-  outOfStock: { margin: 0, fontSize: "12px", color: "#ff3b30" },
+  inStock: { margin: 0, fontSize: "12px", color: "#0d6c2c" },
+  outOfStock: { margin: 0, fontSize: "12px", color: "#c62828" },
   pagination: { display: "flex", alignItems: "center", justifyContent: "center", gap: "16px", marginTop: "48px" },
   pageBtn: {
     padding: "10px 22px",
@@ -222,6 +222,6 @@ const styles = {
     fontWeight: 500,
   },
   pageInfo: { fontSize: "15px", color: "#6e6e73" },
-  error: { color: "#ff3b30", padding: "1rem 0" },
+  error: { color: "#c62828", padding: "1rem 0" },
   info: { color: "#6e6e73", padding: "2rem 0", fontSize: "17px" },
 };
