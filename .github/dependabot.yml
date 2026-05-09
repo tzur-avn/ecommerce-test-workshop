@@ -1,0 +1,69 @@
+version: 2
+updates:
+  # Frontend npm packages — React, Vite, Playwright, Vitest, axe-core, etc.
+  - package-ecosystem: npm
+    directory: /frontend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+    open-pull-requests-limit: 5
+    labels: [dependencies, frontend]
+    commit-message:
+      prefix: "deps(frontend)"
+    groups:
+      # Group testing-tool bumps so we don't get 5 separate PRs every week
+      testing:
+        patterns:
+          - "@playwright/*"
+          - "@axe-core/*"
+          - "@testing-library/*"
+          - "vitest"
+          - "@vitest/*"
+          - "jsdom"
+      react:
+        patterns:
+          - "react"
+          - "react-dom"
+          - "react-router-dom"
+          - "@types/react*"
+
+  # Backend Python packages — FastAPI, SQLAlchemy, schemathesis, pytest, etc.
+  - package-ecosystem: pip
+    directory: /backend
+    schedule:
+      interval: weekly
+      day: monday
+      time: "09:00"
+    open-pull-requests-limit: 5
+    labels: [dependencies, backend]
+    commit-message:
+      prefix: "deps(backend)"
+    groups:
+      testing:
+        patterns:
+          - "pytest*"
+          - "httpx"
+          - "schemathesis"
+          - "mutmut"
+
+  # Locust load test deps — separate manifest, separate cadence
+  - package-ecosystem: pip
+    directory: /loadtest
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 2
+    labels: [dependencies, loadtest]
+    commit-message:
+      prefix: "deps(loadtest)"
+
+  # GitHub Actions versions — Dependabot bumps action SHAs/versions weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+    open-pull-requests-limit: 3
+    labels: [dependencies, ci]
+    commit-message:
+      prefix: "deps(ci)"

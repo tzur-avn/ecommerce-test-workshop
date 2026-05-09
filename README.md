@@ -106,7 +106,10 @@ CI runs on every push via [GitHub Actions](.github/workflows/test.yml): four par
 | **Accessibility** | axe-core via Playwright | 5 | WCAG 2.1 A & AA scan on Home, Login, Register, Product Detail, Cart |
 | **Visual regression** | Playwright snapshots | 8 | Pixel-comparing baselines (opt-in; OS-specific) |
 | **Mutation** | mutmut | per-module | Bug-injection on `app/`; surviving mutants reveal weak tests (opt-in; slow) |
+| **Performance budget** | Lighthouse CI | 4 pages | LCP/CLS/TBT thresholds + a11y/perf/SEO category scores on every PR |
+| **SAST** | CodeQL | per-language | GitHub-native security analysis on push + weekly schedule |
 | **Load** | Locust | — | Realistic shopper journey at 10–500 concurrent users (opt-in) |
+| **Dep updates** | Dependabot | — | Weekly grouped PRs for npm + pip + GitHub Actions |
 
 ### Coverage highlights
 

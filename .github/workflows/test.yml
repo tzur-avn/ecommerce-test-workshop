@@ -101,9 +101,17 @@ jobs:
         # cross-platform; we accept the small reproducibility tradeoff.
         run: npm install
 
-      - name: Run Vitest
+      - name: Run Vitest with coverage
         working-directory: frontend
-        run: npm run test:unit
+        run: npm run test:unit:coverage
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: frontend-coverage
+          path: frontend/coverage/
+          retention-days: 7
 
   e2e-tests:
     name: End-to-end suite (Playwright)

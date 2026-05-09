@@ -1,5 +1,10 @@
-from fastapi import APIRouter, Depends, HTTPException, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
+
+# Bound integer IDs so massive fuzz inputs don't overflow SQLite.
+SafeId = Annotated[int, Path(ge=1, le=2**31 - 1)]
 
 from app.database import get_db
 from app.models.cart import Cart
@@ -87,7 +92,7 @@ def list_orders(
     responses={404: {"description": "Order not found or not owned by the current user"}},
 )
 def get_order(
-    order_id: int,
+    order_id: SafeId,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):

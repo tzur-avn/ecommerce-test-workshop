@@ -5,6 +5,7 @@
  */
 import React from "react";
 import { render, screen } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { MemoryRouter } from "react-router-dom";
 import { describe, expect, it, vi, beforeEach } from "vitest";
 
@@ -67,6 +68,18 @@ describe("Navbar", () => {
     it("does NOT show the Admin link for non-admin users", () => {
       renderNavbar();
       expect(screen.queryByRole("link", { name: "Admin" })).not.toBeInTheDocument();
+    });
+
+    it("clicking Sign Out calls logout()", async () => {
+      const logout = vi.fn();
+      useAuth.mockReturnValue({
+        user: { id: 1, is_admin: false },
+        logout,
+      });
+      const user = userEvent.setup();
+      renderNavbar();
+      await user.click(screen.getByRole("button", { name: "Sign Out" }));
+      expect(logout).toHaveBeenCalledOnce();
     });
   });
 

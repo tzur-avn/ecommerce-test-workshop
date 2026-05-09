@@ -1,7 +1,11 @@
 from decimal import Decimal
+from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Path, status
 from sqlalchemy.orm import Session
+
+# Bound integer IDs so 200-digit fuzz inputs don't overflow SQLite.
+SafeId = Annotated[int, Path(ge=1, le=2**31 - 1)]
 
 from app.database import get_db
 from app.models.cart import Cart, CartItem
@@ -72,7 +76,7 @@ def add_item(
     responses={404: {"description": "Cart item not found"}},
 )
 def update_item(
-    item_id: int,
+    item_id: SafeId,
     body: UpdateItemRequest,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
@@ -96,7 +100,7 @@ def update_item(
     responses={404: {"description": "Cart item not found"}},
 )
 def remove_item(
-    item_id: int,
+    item_id: SafeId,
     db: Session = Depends(get_db),
     current_user: User = Depends(get_current_user),
 ):

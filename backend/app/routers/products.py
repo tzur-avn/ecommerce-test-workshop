@@ -1,5 +1,13 @@
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from typing import Annotated
+
+from fastapi import APIRouter, Depends, HTTPException, Path, Query, status
 from sqlalchemy.orm import Session
+
+# Bounds for any incoming integer ID. Without an upper bound, schemathesis-style
+# fuzzers can pass 200-digit ints that overflow SQLite's 64-bit INTEGER and
+# crash SQLAlchemy with an unhandled OverflowError. With Annotated[int, Path(...)]
+# FastAPI rejects out-of-range values with a documented 422 instead.
+SafeId = Annotated[int, Path(ge=1, le=2**31 - 1)]
 
 from app.database import get_db
 from app.models.product import Product
@@ -88,7 +96,7 @@ def create_product(
     responses={404: {"description": "Product not found"}},
 )
 def update_product(
-    product_id: int,
+    product_id: SafeId,
     body: ProductUpdate,
     db: Session = Depends(get_db),
     _: User = Depends(get_current_admin),
@@ -112,7 +120,7 @@ def update_product(
     responses={404: {"description": "Product not found"}},
 )
 def soft_delete_product(
-    product_id: int,
+    product_id: SafeId,
     db: Session = Depends(get_db),
     _: User = Depends(get_current_admin),
 ):
@@ -132,7 +140,7 @@ def soft_delete_product(
     response_model=ProductDetail,
     responses={404: {"description": "Product not found or has been soft-deleted"}},
 )
-def get_product(product_id: int, db: Session = Depends(get_db)):
+def get_product(product_id: SafeId, db: Session = Depends(get_db)):
     product = db.get(Product, product_id)
     if not product or not product.is_active:
         raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Product not found")

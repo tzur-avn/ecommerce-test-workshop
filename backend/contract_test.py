@@ -96,7 +96,13 @@ def main() -> int:
         "--exclude-path-regex", r"^/api/v1/auth/(refresh|logout)$",
     ]
 
-    env = {**os.environ, "PYTHONIOENCODING": "utf-8"}
+    env = {
+        **os.environ,
+        "PYTHONIOENCODING": "utf-8",
+        # Activate the hooks file so schemathesis biases path-id generation
+        # toward real IDs in the DB (see schemathesis_hooks.py).
+        "SCHEMATHESIS_HOOKS": "schemathesis_hooks",
+    }
     print("Running:", " ".join(cmd))
     return subprocess.call(cmd, env=env)
 
