@@ -57,39 +57,51 @@ The admin gets an extra **Admin** link in the navbar that opens product manageme
 ## Running the test suites
 
 ```bash
-# End-to-end Playwright suite — drives a real browser through every user flow.
+# E2E + mobile (Pixel 5) — drives a real browser through every user flow.
 # Auto-starts the backend + frontend if they aren't already running.
 cd frontend
-npm run test:e2e            # headless
-npm run test:e2e -- --headed  # watch the browser drive the app
-npm run test:e2e:ui         # interactive timeline UI
+npm run test:e2e               # headless: chromium + mobile-chrome projects
+npm run test:e2e -- --headed   # watch the browser drive the app
+npm run test:e2e:ui            # interactive timeline UI
 
-# API contract suite — hits FastAPI directly, no browser.
+# Visual regression — pixel-comparing UI snapshots. Opt-in (OS-specific).
+npm run test:visual            # compare against baseline
+npm run test:visual:update     # accept current rendering as new baseline
+
+# API contract suite — hits FastAPI directly, no browser. Includes coverage.
 cd backend
-pytest                      # under one second total
+pytest                         # 43 tests, ~15s, 93% line coverage
+
+# Load tests — capacity / latency under simulated user load.
+cd loadtest
+pip install -r requirements.txt
+locust -f locustfile.py --host=http://localhost:8000
+# Then open http://localhost:8089 to configure users + watch live charts
 ```
 
-Both suites also run automatically on every push via [GitHub Actions](.github/workflows/test.yml).
+The pytest and Playwright suites also run automatically on every push via [GitHub Actions](.github/workflows/test.yml). Visual regression and load tests are opt-in only (OS-specific snapshots / capacity testing isn't suited for short CI runs).
 
 ---
 
 ## What's covered
 
-### E2E (Playwright)
-- Authentication: register, log in, log out, duplicate-email error handling
-- Browse, add to cart, edit cart quantities, remove items
-- Checkout flow: shipping form → order creation → order confirmation
-- Order history (`/orders`) and direct order detail (`/order/:id`)
-- Admin: visibility of the Admin link, full product CRUD, soft-delete + restore, public catalog reflects each change
-- Negative paths: empty-cart checkout, invalid login, unauthorized admin access
-- Accessibility scans (axe-core) on every key page
+| Layer | Tool | Tests | Notes |
+|---|---|---|---|
+| **API contracts** | pytest + httpx | 43 | Per-test in-memory SQLite via dependency override; 93% line coverage |
+| **E2E (desktop)** | Playwright + Chromium | 20 | Full user flows: register, login, cart, checkout, orders, admin CRUD, negative paths |
+| **E2E (mobile)** | Playwright + Pixel 5 | 18 | Same user flows at 392px viewport + dedicated layout assertions |
+| **Accessibility** | axe-core via Playwright | 5 | WCAG 2.1 A & AA scan on Home, Login, Register, Product Detail, Cart |
+| **Visual regression** | Playwright snapshots | 8 | Pixel-comparing baselines for Home, Login, Register, Product Detail (in/out of stock), Cart, Checkout (opt-in) |
+| **Load** | Locust | — | Realistic shopper journey at 10–500 concurrent users (opt-in) |
 
-### API (pytest + httpx)
-- Auth contracts: register / login / refresh / `/me` / 401 paths
-- Products: list, search, category filter, get-by-id, soft-delete hides from public
-- Cart: one cart per user enforced, line totals, clear
-- Orders: stock validation at checkout, price snapshot at order time, cart cleared on success
-- Admin authorization: every mutation endpoint requires `is_admin=true`
+### Coverage highlights
+
+- **Auth contracts**: register / login / refresh / `/me` / 401 paths, both via API and via UI
+- **Products**: list, search, category filter, get-by-id, **soft-delete hides from public**
+- **Cart**: one-cart-per-user enforced, line totals, **quantity stacking on re-add**
+- **Orders**: stock validation at checkout, **price snapshot at order time** (admin price changes don't rewrite history), cart cleared on success
+- **Admin authorization**: every mutation endpoint requires `is_admin=true`; non-admin gets 403, unauthenticated gets 401
+- **Mobile**: navbar fits without horizontal scroll, product grid drops to ≤2 columns, tap-targets ≥40px, cart row legibility
 
 ---
 
@@ -104,7 +116,8 @@ backend/
     schemas/     # Pydantic request/response models
   main.py        # FastAPI app, startup hooks, lightweight migrations
   seed.py        # idempotent demo-data seeder
-  tests/         # pytest API contract suite
+  tests/         # pytest API contract suite (43 tests, 93% coverage)
+  pyproject.toml # pytest config + coverage thresholds
 
 frontend/
   src/
@@ -112,7 +125,16 @@ frontend/
     components/  # Layout, Navbar, RequireAdmin
     context/     # AuthContext, CartContext
     pages/       # one file per route, plus pages/admin/
-  tests/e2e/     # Playwright specs + helpers
+  tests/e2e/
+    *.spec.js                       # 20 desktop + 18 mobile E2E tests
+    accessibility.spec.js           # axe-core a11y scan
+    visual.spec.js                  # Playwright snapshot regression
+    visual.spec.js-snapshots/       # OS-specific PNG baselines
+    helpers/api.js                  # API helpers for setup/teardown
+  playwright.config.js              # 4 projects: setup / chromium / mobile-chrome / visual
+
+loadtest/
+  locustfile.py  # Locust load-test scenarios
 
 docs/
   PROJECT.md     # roadmap, business rules, status

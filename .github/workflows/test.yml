@@ -28,8 +28,17 @@ jobs:
           pip install -r requirements.txt
           pip install -r requirements-dev.txt
 
-      - name: Run pytest
+      - name: Run pytest with coverage
         run: pytest -v
+        # pyproject.toml configures coverage reporting and a fail-under=85 gate
+
+      - name: Upload coverage report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: backend-coverage
+          path: backend/coverage.xml
+          retention-days: 7
 
   e2e-tests:
     name: End-to-end suite (Playwright)

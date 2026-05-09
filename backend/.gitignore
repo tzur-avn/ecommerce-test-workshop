@@ -4,3 +4,8 @@ venv/
 .env
 ecommerce.db
 ecommerce.db-journal
+
+# Coverage artifacts
+coverage.xml
+.coverage
+htmlcov/

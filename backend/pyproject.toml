@@ -1,0 +1,25 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = [
+    "-ra",                   # show short summary for non-passing tests
+    "--strict-markers",
+    "--cov=app",
+    "--cov-report=term-missing",
+    "--cov-report=xml",      # for CI services / GitHub Actions to upload
+    "--cov-fail-under=85",   # fail the suite if coverage drops below 85%
+]
+
+[tool.coverage.run]
+omit = [
+    "tests/*",
+    "venv/*",
+    "seed.py",   # not behaviour-critical; running it is its own integration test
+    "main.py",   # FastAPI app glue; covered indirectly by integration tests
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "raise NotImplementedError",
+    "if __name__ == .__main__.:",
+]

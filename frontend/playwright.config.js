@@ -49,6 +49,38 @@ export default defineConfig({
         storageState: 'tests/e2e/.auth/user.json',
       },
       dependencies: ['setup'],
+      // Visual regression specs are opt-in via the `visual` project — they have
+      // OS-specific pixel snapshots and would fail CI on Ubuntu while baselines
+      // were captured on Windows. Run them with `npm run test:visual`.
+      testIgnore: [/visual\.spec\.js/],
+    },
+    {
+      name: 'visual',
+      use: {
+        ...devices['Desktop Chrome'],
+        storageState: 'tests/e2e/.auth/user.json',
+      },
+      dependencies: ['setup'],
+      testMatch: [/visual\.spec\.js/],
+    },
+    // Mobile viewport — Pixel 5 (392×781) emulated in Chromium. We don't run the
+    // entire suite at this viewport (admin table + visual-regression specs aren't
+    // meaningful on mobile), only the user-facing flows that the typical shopper
+    // would use on a phone.
+    {
+      name: 'mobile-chrome',
+      use: {
+        ...devices['Pixel 5'],
+        storageState: 'tests/e2e/.auth/user.json',
+      },
+      dependencies: ['setup'],
+      testMatch: [
+        /add-to-cart\.spec\.js/,
+        /checkout\.spec\.js/,
+        /register\.spec\.js/,
+        /negative\.spec\.js/,
+        /mobile-layout\.spec\.js/,
+      ],
     },
   ],
 });
