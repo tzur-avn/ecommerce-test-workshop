@@ -20,6 +20,11 @@ jobs:
   analyze:
     name: Analyze ${{ matrix.language }}
     runs-on: ubuntu-latest
+    # Private repos without GitHub Advanced Security cannot upload to the Code
+    # Scanning UI — the analysis still runs and surfaces issues in CI logs, but
+    # the SARIF upload step 403s. Marking the job non-blocking so CI as a whole
+    # stays green; flip to `false` when this repo gets GHAS or goes public.
+    continue-on-error: true
     strategy:
       fail-fast: false
       matrix:

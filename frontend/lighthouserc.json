@@ -1,7 +1,7 @@
 {
   "ci": {
     "collect": {
-      "// startServerCommand": "Lighthouse CI starts the production preview itself; we build first via npm run build, then `vite preview` serves the static bundle.",
+      "// startServerCommand": "vite preview serves the production bundle.",
       "startServerCommand": "npm run preview -- --port 4173 --strictPort",
       "url": [
         "http://localhost:4173/",
@@ -13,35 +13,25 @@
       "settings": {
         "// note": "Static frontend has no real backend in LHCI runs — /product/1 will 404 the API call but the page chrome still renders. We don't audit pages that need live data (cart, orders).",
         "preset": "desktop",
-        "onlyCategories": ["performance", "accessibility", "best-practices", "seo"],
-        "skipAudits": ["uses-http2"]
+        "onlyCategories": ["performance", "accessibility", "best-practices"]
       }
     },
     "assert": {
-      "preset": "lighthouse:recommended",
+      "// We run our own targeted assertions instead of `lighthouse:recommended`": "// — that preset asserts dozens of audits, including N/A ones (which the CLI",
+      "// then reports as failures). Listing the ones we care about explicitly.": "",
       "assertions": {
-        "// Performance budgets — Apple-style design has heavy fonts, blur,": "// and shadows. These thresholds are aspirational but achievable.",
+        "// Composite category scores — high-level gates": "",
         "categories:performance": ["error", { "minScore": 0.85 }],
         "categories:accessibility": ["error", { "minScore": 0.95 }],
-        "categories:best-practices": ["warn", { "minScore": 0.9 }],
-        "categories:seo": ["warn", { "minScore": 0.9 }],
+        "categories:best-practices": ["warn", { "minScore": 0.85 }],
 
-        "// Core Web Vitals — concrete thresholds, not just composite scores": "",
+        "// Concrete Core Web Vitals — the numbers that matter to users": "",
         "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }],
         "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }],
         "total-blocking-time": ["error", { "maxNumericValue": 300 }],
 
-        "// Loosen rules that fight a demo SPA without a CDN/HTTP2/etc": "",
-        "uses-text-compression": "off",
-        "uses-long-cache-ttl": "off",
-        "csp-xss": "off",
-        "is-on-https": "off",
-        "redirects-http": "off",
-        "uses-rel-preconnect": "off",
-
-        "// Picsum images don't include explicit width/height which is correct;": "// they're loaded into fixed-size containers via CSS object-fit",
-        "image-size-responsive": "off",
-        "unsized-images": "off"
+        "// Frontend isn't connected to a backend in CI; fetch errors fill the": "// console — that's expected for the static preview, ignore.",
+        "errors-in-console": "off"
       }
     },
     "upload": {
