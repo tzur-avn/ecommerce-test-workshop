@@ -2,12 +2,12 @@
 
 # Test stack — pin minimums; let pip pick compatible versions to coexist with
 # schemathesis (which has its own pytest constraint).
-pytest>=8.2
-httpx>=0.27
-pytest-cov>=5.0
+pytest>=9.0.3
+httpx>=0.28.1
+pytest-cov>=7.1.0
 
 # Contract testing — property-based tests against the OpenAPI schema
-schemathesis>=4.18
+schemathesis>=4.18.1
 
 # Mutation testing — pinned to the last 2.x release; 3.x dropped Windows support
-mutmut==2.4.5
+mutmut==3.5.0
