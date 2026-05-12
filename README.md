@@ -103,7 +103,9 @@ Full setup details: [`docs/RUNNING.md`](docs/RUNNING.md).
 | Regular user | `demo@store.com` | `demo1234` |
 | Admin | `admin@store.com` | `admin1234` |
 
-The admin gets an extra **Admin** link in the navbar that opens product management (create / edit / soft-delete / restore). Seeded passwords are deliberately weak demo values — **rotate them before exposing the app publicly.**
+The admin gets an extra **Admin** link in the navbar that opens product management (create / edit / soft-delete / restore).
+
+> **⚠ Demo only.** These credentials are intentionally weak and publicly known. Remove or replace them before exposing this app on any network. See [SECURITY.md](SECURITY.md) for the full list of known gaps.
 
 ---
 

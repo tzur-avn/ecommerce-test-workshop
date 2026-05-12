@@ -114,6 +114,8 @@ DEMO_PRODUCTS = [
     ),
 ]
 
+# WARNING: these are intentionally weak demo credentials for local development only.
+# Change them (or delete these accounts) before exposing the app on any network.
 DEMO_USERS = [
     {
         "email": "demo@store.com",
