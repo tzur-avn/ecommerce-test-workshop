@@ -1,5 +1,7 @@
 """Orders contract tests: business rules around stock validation and price snapshot."""
 
+import pytest
+
 from .conftest import auth_headers
 
 
@@ -21,6 +23,7 @@ def _add_to_cart(client, token, product_id, quantity=1):
     )
 
 
+@pytest.mark.contract
 def test_checkout_with_empty_cart_returns_400(client, demo_user):
     res = client.post(
         "/api/v1/orders",
@@ -30,6 +33,7 @@ def test_checkout_with_empty_cart_returns_400(client, demo_user):
     assert res.status_code == 400
 
 
+@pytest.mark.business_rule
 def test_successful_checkout_creates_order_and_clears_cart(client, demo_user, sample_product):
     token = demo_user["token"]
     _add_to_cart(client, token, sample_product, quantity=2)
@@ -50,6 +54,7 @@ def test_successful_checkout_creates_order_and_clears_cart(client, demo_user, sa
     assert cart["items"] == []
 
 
+@pytest.mark.business_rule
 def test_checkout_decrements_stock(client, demo_user, sample_product, admin_user):
     """sample_product fixture starts with stock_qty=10."""
     _add_to_cart(client, demo_user["token"], sample_product, quantity=3)
@@ -68,6 +73,7 @@ def test_checkout_decrements_stock(client, demo_user, sample_product, admin_user
     assert product["stock_qty"] == 7
 
 
+@pytest.mark.business_rule
 def test_insufficient_stock_returns_409(client, demo_user, sample_product):
     """Try to order more units than exist."""
     _add_to_cart(client, demo_user["token"], sample_product, quantity=999)
@@ -80,6 +86,7 @@ def test_insufficient_stock_returns_409(client, demo_user, sample_product):
     assert "stock" in res.json()["detail"].lower()
 
 
+@pytest.mark.business_rule
 def test_price_is_snapshotted_at_order_time(client, demo_user, sample_product, admin_user):
     """Per business rule: OrderItem.unit_price is locked at order creation. Admin
     price changes after the fact must NOT alter the historical order."""
@@ -107,6 +114,7 @@ def test_price_is_snapshotted_at_order_time(client, demo_user, sample_product, a
     assert float(fetched["items"][0]["unit_price"]) == original_unit_price
 
 
+@pytest.mark.security
 def test_user_cannot_view_other_users_order(client, demo_user, admin_user, sample_product):
     _add_to_cart(client, demo_user["token"], sample_product, quantity=1)
     order = client.post(
@@ -121,6 +129,7 @@ def test_user_cannot_view_other_users_order(client, demo_user, admin_user, sampl
     assert res.status_code == 404
 
 
+@pytest.mark.security
 def test_list_orders_returns_only_own_orders(client, demo_user, admin_user, sample_product):
     _add_to_cart(client, demo_user["token"], sample_product, quantity=1)
     client.post(

@@ -47,8 +47,8 @@ test.describe('Registration', () => {
     await expect(page.getByRole('heading', { name: 'Create Your Account' })).toBeVisible();
     await expect(page.getByRole('button', { name: 'Sign Out' })).not.toBeVisible();
 
-    // Error paragraph rendered by the form (only appears on failure)
-    const errorParagraph = page.locator('form p[style*="color"]').first();
-    await expect(errorParagraph).toBeVisible();
+    // Error paragraph rendered by the form (only appears on failure).
+    // We locate it by data-testid rather than CSS so the selector survives styling changes.
+    await expect(page.locator('[data-testid="form-error"]')).toBeVisible();
   });
 });

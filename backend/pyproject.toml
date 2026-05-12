@@ -8,6 +8,11 @@ addopts = [
     "--cov-report=xml",      # for CI services / GitHub Actions to upload
     "--cov-fail-under=85",   # fail the suite if coverage drops below 85%
 ]
+markers = [
+    "business_rule: test enforces a documented business rule (see docs/PROJECT.md)",
+    "contract: test verifies an API status code or response-body shape",
+    "security: test covers authentication or authorization behaviour",
+]
 
 [tool.coverage.run]
 omit = [

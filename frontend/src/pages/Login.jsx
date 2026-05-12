@@ -33,7 +33,7 @@ export default function Login() {
         <h1 style={styles.title}>Sign In</h1>
         <p style={styles.subtitle}>to continue to the Store</p>
 
-        {error && <p style={styles.error}>{error}</p>}
+        {error && <p data-testid="form-error" style={styles.error}>{error}</p>}
 
         <div style={styles.field}>
           <label htmlFor="login-email" style={styles.label}>Email</label>

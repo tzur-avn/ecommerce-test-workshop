@@ -33,7 +33,7 @@ export default function Register() {
         <h1 style={styles.title}>Create Your Account</h1>
         <p style={styles.subtitle}>One account. All of Store.</p>
 
-        {error && <p style={styles.error}>{error}</p>}
+        {error && <p data-testid="form-error" style={styles.error}>{error}</p>}
 
         <div style={styles.field}>
           <label htmlFor="register-full-name" style={styles.label}>Full Name</label>

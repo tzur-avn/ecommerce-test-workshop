@@ -17,10 +17,10 @@ test.describe('Negative paths', () => {
       await page.locator('input[name="password"]').fill('wrong-password');
       await page.getByRole('button', { name: 'Sign In' }).click();
 
-      // Form stays put, error message visible
+      // Form stays put, error message visible.
+      // data-testid is stable across CSS refactors; style-based selectors are not.
       await expect(page).toHaveURL('/login');
-      const errorParagraph = page.locator('form p[style*="color"]').first();
-      await expect(errorParagraph).toBeVisible();
+      await expect(page.locator('[data-testid="form-error"]')).toBeVisible();
     });
 
     test('guest hitting /admin/products is redirected away (RequireAdmin guard)', async ({ page }) => {
@@ -101,10 +101,12 @@ test.describe('Negative paths', () => {
       await page.locator('input[name="stock_qty"]').fill('1');
       await page.getByRole('button', { name: 'Create product' }).click();
 
-      // The min="0.01" constraint prevents the form from even submitting OR the
-      // server rejects with a 422 → error paragraph appears. Either way the URL
-      // shouldn't change to /admin/products (which would mean success).
-      await page.waitForTimeout(500);
+      // The min="0.01" HTML constraint either prevents the form from submitting
+      // entirely, or the server rejects it with 422 → error paragraph appears.
+      // Either way, the name input must still be on screen (we never left the page).
+      // Asserting a concrete element is present is better than waitForTimeout(),
+      // which is just a fixed sleep and will make the suite flaky on slow CI machines.
+      await expect(page.locator('input[name="name"]')).toBeVisible();
       await expect(page).not.toHaveURL('/admin/products');
     });
   });
