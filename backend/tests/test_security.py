@@ -104,7 +104,7 @@ class TestOrderIDOR:
     def user_a(self, client):
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": "user_a@example.com", "password": "PassA1!", "full_name": "User A"},
+            json={"email": "user_a@example.com", "password": "PassA1!x", "full_name": "User A"},
         )
         assert res.status_code == 201
         return res.json()["access_token"]
@@ -113,7 +113,7 @@ class TestOrderIDOR:
     def user_b(self, client):
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": "user_b@example.com", "password": "PassB1!", "full_name": "User B"},
+            json={"email": "user_b@example.com", "password": "PassB1!x", "full_name": "User B"},
         )
         assert res.status_code == 201
         return res.json()["access_token"]
@@ -155,7 +155,7 @@ class TestCartIDOR:
     def user_a(self, client):
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": "cart_a@example.com", "password": "PassA1!", "full_name": "Cart A"},
+            json={"email": "cart_a@example.com", "password": "PassA1!x", "full_name": "Cart A"},
         )
         assert res.status_code == 201
         return res.json()["access_token"]
@@ -164,7 +164,7 @@ class TestCartIDOR:
     def user_b(self, client):
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": "cart_b@example.com", "password": "PassB1!", "full_name": "Cart B"},
+            json={"email": "cart_b@example.com", "password": "PassB1!x", "full_name": "Cart B"},
         )
         assert res.status_code == 201
         return res.json()["access_token"]
@@ -207,7 +207,7 @@ class TestPrivilegeEscalation:
         """Extra fields like is_admin must be ignored during registration."""
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": "hacker@example.com", "password": "Hack3r!", "full_name": "Hacker", "is_admin": True},
+            json={"email": "hacker@example.com", "password": "Hack3r!x", "full_name": "Hacker", "is_admin": True},
         )
         assert res.status_code == 201
         token = res.json()["access_token"]
@@ -249,14 +249,14 @@ class TestInputValidation:
         long_email = "a" * 300 + "@example.com"
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": long_email, "password": "Pass1!", "full_name": "X"},
+            json={"email": long_email, "password": "Pass1!xx", "full_name": "X"},
         )
         assert res.status_code == 422
 
     def test_invalid_email_format_rejected(self, client):
         res = client.post(
             "/api/v1/auth/register",
-            json={"email": "not-an-email", "password": "Pass1!", "full_name": "X"},
+            json={"email": "not-an-email", "password": "Pass1!xx", "full_name": "X"},
         )
         assert res.status_code == 422
 
