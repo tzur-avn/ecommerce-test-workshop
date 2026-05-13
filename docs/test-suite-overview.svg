@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 664" width="900" height="664">
+  <defs>
+    <style>
+      @keyframes fadeUp {
+        from { opacity: 0; transform: translateY(6px); }
+        to   { opacity: 1; transform: translateY(0); }
+      }
+      .hd { animation: fadeUp .4s ease-out .05s both; }
+      .ge { animation: fadeUp .45s ease-out .2s  both; }
+      .gc { animation: fadeUp .45s ease-out .65s both; }
+      .gu { animation: fadeUp .45s ease-out 1.1s both; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="664" rx="12" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text class="hd" x="450" y="33" text-anchor="middle"
+        font-family="'Courier New',monospace" font-size="15" font-weight="bold"
+        fill="#e6edf3" letter-spacing="4">TEST SUITE OVERVIEW</text>
+  <text class="hd" x="450" y="50" text-anchor="middle"
+        font-family="monospace" font-size="11" fill="#484f58">19 spec files · 3 layers</text>
+
+  <!-- ══════════════════ E2E SECTION ══════════════════ -->
+  <g class="ge">
+    <rect x="20" y="62" width="860" height="36" rx="6" fill="#3f1212"/>
+    <text x="34" y="85" font-family="'Courier New',monospace" font-size="13" font-weight="bold" fill="#f87171">E2E</text>
+    <text x="72" y="85" font-family="monospace" font-size="12" fill="#9ca3af">Playwright  ·  8 specs  ·  full user journeys in a real browser</text>
+
+    <!-- Row 1 -->
+    <g transform="translate(20,108)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">checkout.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">full checkout flow</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">cart → shipping → confirmation</text>
+    </g>
+    <g transform="translate(237,108)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">add-to-cart.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">shopping cart happy path</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">home → detail → add → verify</text>
+    </g>
+    <g transform="translate(454,108)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">register.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">user registration</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">happy path + duplicate email</text>
+    </g>
+    <g transform="translate(671,108)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">admin-products.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">admin product CRUD</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">create → edit → delete → restore</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(20,190)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">negative.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">negative-path coverage</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">bad login · guest/non-admin access</text>
+    </g>
+    <g transform="translate(237,190)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">accessibility.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">WCAG 2.1 a11y scan</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">axe-core · 5 key pages</text>
+    </g>
+    <g transform="translate(454,190)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">mobile-layout.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">responsive layout</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">Pixel 5 · scroll · tap targets</text>
+    </g>
+    <g transform="translate(671,190)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#ef4444"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">visual.spec.js</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">pixel-diff snapshots</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">baseline PNGs · 6 pages</text>
+    </g>
+  </g>
+
+  <!-- ══════════════════ CONTRACT SECTION ══════════════════ -->
+  <g class="gc">
+    <rect x="20" y="278" width="860" height="36" rx="6" fill="#2d1800"/>
+    <text x="34" y="301" font-family="'Courier New',monospace" font-size="13" font-weight="bold" fill="#fbbf24">API CONTRACT</text>
+    <text x="140" y="301" font-family="monospace" font-size="12" fill="#9ca3af">pytest + httpx  ·  8 specs  ·  business rules &amp; HTTP contracts</text>
+
+    <!-- Row 1 -->
+    <g transform="translate(20,324)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_auth.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">registration &amp; login tokens</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">register · login · /me · malformed</text>
+    </g>
+    <g transform="translate(237,324)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_cart.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">cart rules &amp; isolation</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">one cart · qty stack · auth</text>
+    </g>
+    <g transform="translate(454,324)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_orders.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">order creation &amp; stock</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">price snapshot · stock enforce</text>
+    </g>
+    <g transform="translate(671,324)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_products.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">catalog &amp; filtering</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">list · search · paginate · 404</text>
+    </g>
+
+    <!-- Row 2 -->
+    <g transform="translate(20,406)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_admin.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">admin-only writes</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">403 non-admin · soft delete</text>
+    </g>
+    <g transform="translate(237,406)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_security.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">JWT &amp; IDOR attacks</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">token confusion · tamper · escalate</text>
+    </g>
+    <g transform="translate(454,406)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">test_regressions.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">schemathesis-found bugs</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">int overflow · huge params</text>
+    </g>
+    <g transform="translate(671,406)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#f59e0b"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">contract_test.py</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">OpenAPI fuzzing</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">schemathesis · property-based</text>
+    </g>
+  </g>
+
+  <!-- ══════════════════ UNIT SECTION ══════════════════ -->
+  <g class="gu">
+    <rect x="20" y="494" width="860" height="36" rx="6" fill="#052e16"/>
+    <text x="34" y="517" font-family="'Courier New',monospace" font-size="13" font-weight="bold" fill="#4ade80">UNIT</text>
+    <text x="76" y="517" font-family="monospace" font-size="12" fill="#9ca3af">Vitest + React Testing Library  ·  3 specs  ·  isolated component logic</text>
+
+    <!-- Row 1 — 3 cards centred -->
+    <g transform="translate(130,540)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#22c55e"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">CartContext.test.jsx</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">cart state &amp; math</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">itemCount · add/remove · reset</text>
+    </g>
+    <g transform="translate(347,540)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#22c55e"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">Navbar.test.jsx</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">conditional rendering</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">guest · user · admin · cart badge</text>
+    </g>
+    <g transform="translate(564,540)">
+      <rect width="207" height="72" rx="5" fill="#161b22"/>
+      <rect width="3" height="72" rx="2" fill="#22c55e"/>
+      <text x="12" y="22" font-family="monospace" font-size="11" font-weight="bold" fill="#e6edf3">RequireAdmin.test.jsx</text>
+      <text x="12" y="40" font-family="monospace" font-size="10" fill="#8b949e">route guard logic</text>
+      <text x="12" y="58" font-family="monospace" font-size="9"  fill="#484f58">loading · guest · non-admin · admin</text>
+    </g>
+  </g>
+
+  <!-- Footer -->
+  <text x="450" y="646" text-anchor="middle"
+        font-family="monospace" font-size="10" fill="#30363d">npm run test:e2e  ·  pytest  ·  npm run test:unit</text>
+</svg>

@@ -16,6 +16,8 @@ A complete testing pyramid in working code:
 
 ![Testing Pyramid](docs/testing-pyramid.svg)
 
+![Test Suite Overview](docs/test-suite-overview.svg)
+
 Plus the layers that wrap around the pyramid:
 
 | Layer | Tool | What it proves |
