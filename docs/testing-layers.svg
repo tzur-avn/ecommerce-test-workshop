@@ -1,0 +1,170 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="900" height="440">
+  <defs>
+    <style>
+      @keyframes fadeUp {
+        from { opacity:0; transform:translateY(6px); }
+        to   { opacity:1; transform:translateY(0); }
+      }
+      .hd { animation: fadeUp .4s ease-out .00s both; }
+      .r0 { animation: fadeUp .4s ease-out .15s both; }
+      .r1 { animation: fadeUp .4s ease-out .35s both; }
+      .r2 { animation: fadeUp .4s ease-out .55s both; }
+      .r3 { animation: fadeUp .4s ease-out .75s both; }
+    </style>
+  </defs>
+
+  <!-- Background -->
+  <rect width="900" height="440" rx="12" fill="#0d1117"/>
+
+  <!-- Title -->
+  <text class="hd" x="450" y="30" text-anchor="middle"
+        font-family="'Courier New',monospace" font-size="15" font-weight="bold"
+        fill="#e6edf3" letter-spacing="4">TESTING LAYERS</text>
+  <text class="hd" x="450" y="48" text-anchor="middle"
+        font-family="monospace" font-size="11" fill="#484f58">all quality gates active on every PR · opt-in where noted</text>
+
+  <!-- ═══ ROW 0 ═══ -->
+  <g class="r0">
+
+    <!-- Unit -->
+    <g transform="translate(33,65)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#22c55e"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Unit</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#22c55e">Vitest + React Testing Library</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">isolated component logic</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">CartContext · Navbar · RequireAdmin</text>
+    </g>
+
+    <!-- API contract -->
+    <g transform="translate(315,65)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#f59e0b"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">API contract</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#f59e0b">pytest + httpx + in-memory SQLite</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">business rules &amp; HTTP contracts</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">business_rule · contract · security markers</text>
+    </g>
+
+    <!-- E2E desktop -->
+    <g transform="translate(597,65)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#ef4444"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">E2E (desktop)</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#ef4444">Playwright + Chromium</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">full user journeys in a real browser</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">register → cart → checkout → order</text>
+    </g>
+  </g>
+
+  <!-- ═══ ROW 1 ═══ -->
+  <g class="r1">
+
+    <!-- E2E mobile -->
+    <g transform="translate(33,157)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#f87171"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">E2E (mobile)</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#f87171">Playwright + Pixel 5 viewport</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">same flows + responsive layout</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">scroll · tap targets · grid breakpoints</text>
+    </g>
+
+    <!-- Accessibility -->
+    <g transform="translate(315,157)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#a78bfa"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Accessibility</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#a78bfa">axe-core via Playwright</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">WCAG 2.1 A &amp; AA scan</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">serious/critical violations on 5 pages</text>
+    </g>
+
+    <!-- OpenAPI contract -->
+    <g transform="translate(597,157)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#fbbf24"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">OpenAPI contract</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#fbbf24">schemathesis</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">property-based fuzzing</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">random valid/invalid inputs vs live schema</text>
+    </g>
+  </g>
+
+  <!-- ═══ ROW 2 ═══ -->
+  <g class="r2">
+
+    <!-- Visual regression -->
+    <g transform="translate(33,249)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#60a5fa"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Visual regression</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#60a5fa">Playwright snapshots</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">pixel-diff baselines</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">opt-in · OS-specific PNG baselines</text>
+      <!-- opt-in badge -->
+      <rect x="222" y="8" width="40" height="14" rx="7" fill="#1c2a3a"/>
+      <text x="242" y="19" text-anchor="middle" font-family="monospace" font-size="8" fill="#60a5fa">opt-in</text>
+    </g>
+
+    <!-- Mutation -->
+    <g transform="translate(315,249)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#c084fc"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Mutation</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#c084fc">mutmut</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">proves tests catch real bugs</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">opt-in · mutates app/core/security.py</text>
+      <!-- opt-in badge -->
+      <rect x="222" y="8" width="40" height="14" rx="7" fill="#22103a"/>
+      <text x="242" y="19" text-anchor="middle" font-family="monospace" font-size="8" fill="#c084fc">opt-in</text>
+    </g>
+
+    <!-- Performance budget -->
+    <g transform="translate(597,249)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#fb923c"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Performance budget</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#fb923c">Lighthouse CI</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">LCP / CLS / TBT thresholds</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">enforced on every PR</text>
+    </g>
+  </g>
+
+  <!-- ═══ ROW 3 ═══ -->
+  <g class="r3">
+
+    <!-- SAST -->
+    <g transform="translate(33,341)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#f43f5e"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">SAST</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#f43f5e">CodeQL</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">static security analysis</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">JavaScript + Python · runs on push</text>
+    </g>
+
+    <!-- Load -->
+    <g transform="translate(315,341)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#2dd4bf"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Load</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#2dd4bf">Locust</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">realistic shopper journey</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">opt-in · 10–500 concurrent users</text>
+      <!-- opt-in badge -->
+      <rect x="222" y="8" width="40" height="14" rx="7" fill="#0d2a28"/>
+      <text x="242" y="19" text-anchor="middle" font-family="monospace" font-size="8" fill="#2dd4bf">opt-in</text>
+    </g>
+
+    <!-- Dep updates -->
+    <g transform="translate(597,341)">
+      <rect width="270" height="82" rx="5" fill="#161b22"/>
+      <rect width="3"   height="82" rx="2" fill="#34d399"/>
+      <text x="14" y="26" font-family="'Courier New',monospace" font-size="12" font-weight="bold" fill="#e6edf3">Dep updates</text>
+      <text x="14" y="44" font-family="monospace" font-size="10" fill="#34d399">Dependabot</text>
+      <text x="14" y="62" font-family="monospace" font-size="9"  fill="#6e7681">weekly grouped PRs</text>
+      <text x="14" y="76" font-family="monospace" font-size="8"  fill="#30363d">npm · pip · GitHub Actions</text>
+    </g>
+  </g>
+</svg>

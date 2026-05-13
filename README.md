@@ -20,20 +20,7 @@ A complete testing pyramid in working code:
 
 Plus the layers that wrap around the pyramid:
 
-| Layer | Tool | What it proves |
-|---|---|---|
-| **Unit** | Vitest + React Testing Library | Component logic in isolation (CartContext math, Navbar conditional render, RequireAdmin guard) |
-| **API contract** | pytest + httpx + in-memory SQLite | Every business rule and HTTP contract; tagged with `business_rule` / `contract` / `security` markers |
-| **E2E (desktop)** | Playwright + Chromium | Full user journeys: register → cart → checkout → order |
-| **E2E (mobile)** | Playwright + Pixel 5 viewport | Same flows + responsive layout assertions |
-| **Accessibility** | axe-core via Playwright | WCAG 2.1 A & AA scan on key pages |
-| **OpenAPI contract** | schemathesis | Property-based fuzzing against the live OpenAPI schema |
-| **Visual regression** | Playwright snapshots | Pixel-diff baselines (opt-in; OS-specific) |
-| **Mutation** | mutmut | Proves the tests catch real bugs, not just lines covered |
-| **Performance budget** | Lighthouse CI | LCP / CLS / TBT thresholds on every PR |
-| **SAST** | CodeQL | Static security analysis |
-| **Load** | Locust | Realistic shopper journey at 10–500 concurrent users (opt-in) |
-| **Dep updates** | Dependabot | Weekly grouped PRs for npm + pip + Actions |
+![Testing Layers](docs/testing-layers.svg)
 
 ---
 
