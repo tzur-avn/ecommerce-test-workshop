@@ -14,19 +14,9 @@ This project exists to answer a question developers ask all the time: *"What doe
 
 A complete testing pyramid in working code:
 
-```
-         /\
-        /  \   E2E (Playwright)            — user journeys
-       /----\  
-      /      \ 
-     /--------\
-    /          \ API contract (pytest)     — business rules
-   /------------\ 
-  /              \ 
- /----------------\
-/                  \ Unit (Vitest + RTL)    — component logic
-/--------------------\
-```
+![Testing Pyramid](docs/testing-pyramid.svg)
+
+![Test Suite Overview](docs/test-suite-overview.svg)
 
 Plus the layers that wrap around the pyramid:
 
