@@ -14,22 +14,7 @@ This project exists to answer a question developers ask all the time: *"What doe
 
 A complete testing pyramid in working code:
 
-```
-                          ╱╲         slow · few
-                         ╱  ╲
-                        ╱ E2E╲
-                       ╱      ╲
-                      ╱────────╲──────────────────── Playwright · user journeys
-                     ╱          ╲
-                    ╱  Contract   ╲
-                   ╱               ╲
-                  ╱─────────────────╲─────────────── pytest + httpx · business rules
-                 ╱                   ╲
-                ╱    Unit Tests        ╲
-               ╱                        ╲
-              ╱──────────────────────────╲────────── Vitest + RTL · component logic
-                        fast · many
-```
+![Testing Pyramid](docs/testing-pyramid.svg)
 
 Plus the layers that wrap around the pyramid:
 
