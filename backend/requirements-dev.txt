@@ -7,7 +7,7 @@ httpx>=0.28.1
 pytest-cov>=7.1.0
 
 # Contract testing — property-based tests against the OpenAPI schema
-schemathesis>=4.18.1
+schemathesis>=4.18.5
 
 # Mutation testing — pinned to the last 2.x release; 3.x dropped Windows support
 mutmut==3.5.0
